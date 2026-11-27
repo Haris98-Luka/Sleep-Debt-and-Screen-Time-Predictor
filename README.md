@@ -1,17 +1,25 @@
-Sleep Debt and Screen Time Predictor
+# Sleep Debt & Screen Time Predictor
 
-This is a Streamlit project I made for my university course. It looks at how much time people spend on their phones and how that relates to their sleep, and it gives an estimate of sleep debt (8 hours minus the hours slept).
+An interactive Streamlit dashboard that shows how daily smartphone use relates to sleep and estimates a user's sleep debt (recommended 8 hours minus actual sleep).
 
-Users have to sign up and log in before they can open the dashboard. Account details are stored in a SQLite database and passwords are hashed with bcrypt.
+## Features
+- **Secure authentication:** separate login and signup with input validation. Passwords are hashed with bcrypt and stored in a SQLite database.
+- **Overview page:** key metrics such as average screen time, sleep hours and sleep debt.
+- **Visualizations:** interactive Plotly charts showing screen time against sleep and the distribution of sleep debt.
+- **Sleep debt prediction:** enter screen time and stress level to get an estimated sleep debt level (Low, Medium or High). The current prediction is simulated; a trained machine learning model will replace it.
 
-The dashboard has three pages. The overview page shows average screen time, sleep hours and sleep debt. The charts page shows screen time against sleep and the spread of sleep debt, with a filter for stress level. The predict page takes screen time and stress level and shows a low, medium or high sleep debt result. The prediction is only a simple formula for now, and I plan to replace it with a trained model.
+## Tech Stack
+Python, Streamlit, Pandas, NumPy, Plotly, SQLite, bcrypt
 
-Files:
-app.py - starts the app and shows login or the dashboard
-auth.py - login and signup pages
-database.py - user database and password hashing
-dashboard.py - the dashboard pages
+## Project Structure
+- `app.py` - entry point, shows the login page or the dashboard
+- `auth.py` - login and signup pages
+- `database.py` - SQLite user database and password hashing
+- `dashboard.py` - dashboard pages and charts
+- `requirements.txt` - project dependencies
 
-To run it:
+## Run Locally
+```bash
 pip install -r requirements.txt
 streamlit run app.py
+```
